@@ -1,0 +1,257 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .page { padding: 1.5rem 0; }
+  .hero { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1.5rem; margin-bottom: 1.5rem; border: 0.5px solid var(--color-border-tertiary); }
+  .hero-title { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; }
+  .hero-sub { font-size: 14px; color: var(--color-text-secondary); }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .badge { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: var(--border-radius-md); }
+  .badge-purple { background: #EEEDFE; color: #3C3489; }
+  .badge-teal { background: #E1F5EE; color: #085041; }
+  .badge-amber { background: #FAEEDA; color: #633806; }
+  .badge-blue { background: #E6F1FB; color: #0C447C; }
+  .section-label { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+  .section { margin-bottom: 1.5rem; }
+  .model-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .model-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem; }
+  .model-card.featured { border: 2px solid #5DCAA5; }
+  .model-name { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+  .model-tag { font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: var(--border-radius-md); display: inline-block; margin-bottom: 8px; }
+  .tag-green { background: #EAF3DE; color: #27500A; }
+  .tag-teal { background: #E1F5EE; color: #085041; }
+  .tag-purple { background: #EEEDFE; color: #3C3489; }
+  .model-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+  .use-list { margin-top: 8px; padding-left: 0; list-style: none; }
+  .use-list li { font-size: 12px; color: var(--color-text-secondary); padding: 2px 0; display: flex; align-items: flex-start; gap: 6px; }
+  .use-list li::before { content: "→"; color: #1D9E75; font-weight: 500; flex-shrink: 0; }
+  .effort-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .effort-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem; }
+  .effort-level { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+  .effort-pill { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: var(--border-radius-md); display: inline-block; margin-bottom: 6px; }
+  .pill-gray { background: #F1EFE8; color: #444441; }
+  .pill-teal { background: #E1F5EE; color: #085041; }
+  .pill-purple { background: #EEEDFE; color: #3C3489; }
+  .pill-amber { background: #FAEEDA; color: #633806; }
+  .effort-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+  .task-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .task-table th { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-align: left; padding: 6px 8px; border-bottom: 0.5px solid var(--color-border-tertiary); text-transform: uppercase; letter-spacing: 0.05em; }
+  .task-table td { padding: 8px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); vertical-align: top; }
+  .task-table tr:last-child td { border-bottom: none; }
+  .task-table tr:hover td { background: var(--color-background-secondary); }
+  .chip { font-size: 11px; font-weight: 500; padding: 2px 7px; border-radius: var(--border-radius-md); white-space: nowrap; display: inline-block; }
+  .chip-haiku { background: #EAF3DE; color: #27500A; }
+  .chip-sonnet { background: #E1F5EE; color: #085041; }
+  .chip-opus { background: #EEEDFE; color: #3C3489; }
+  .chip-low { background: #F1EFE8; color: #444441; }
+  .chip-std { background: #E6F1FB; color: #0C447C; }
+  .chip-high { background: #FAEEDA; color: #633806; }
+  .chip-max { background: #EEEDFE; color: #3C3489; }
+  .mistake-list { list-style: none; padding: 0; }
+  .mistake-list li { display: flex; gap: 10px; padding: 8px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 13px; color: var(--color-text-primary); align-items: flex-start; }
+  .mistake-list li:last-child { border-bottom: none; }
+  .mistake-icon { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: #FAECE7; display: flex; align-items: center; justify-content: center; }
+  .final-box { background: var(--color-background-secondary); border-left: 3px solid #1D9E75; border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0; padding: 1.25rem; border-top: 0.5px solid var(--color-border-tertiary); border-right: 0.5px solid var(--color-border-tertiary); border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .final-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 8px; }
+  .final-rec { font-size: 13px; color: var(--color-text-secondary); line-height: 1.7; }
+  .divider { height: 0.5px; background: var(--color-border-tertiary); margin: 1.5rem 0; }
+  @media (max-width: 480px) {
+    .model-grid { grid-template-columns: 1fr; }
+    .effort-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-title">My Claude Usage Strategy</div>
+    <div class="hero-sub">Personalized for a Student · Occasional User</div>
+    <div class="badge-row">
+      <span class="badge badge-purple">💻 Coding</span>
+      <span class="badge badge-teal">📚 Learning & Research</span>
+      <span class="badge badge-amber">📈 Marketing / Business</span>
+      <span class="badge badge-blue">🔬 Deep Research</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Recommended models</div>
+    <div class="model-grid">
+      <div class="model-card">
+        <div class="model-name">Haiku 4.5</div>
+        <span class="model-tag tag-green">Fastest · Lightest</span>
+        <div class="model-desc">Quick lookups & simple tasks</div>
+        <ul class="use-list">
+          <li>Explain a concept in one line</li>
+          <li>Syntax checks & quick fixes</li>
+          <li>Summarize short articles</li>
+          <li>Brainstorm list of ideas</li>
+        </ul>
+      </div>
+      <div class="model-card featured">
+        <div class="model-name">Sonnet 4.6 ✦</div>
+        <span class="model-tag tag-teal">Primary · Best Balance</span>
+        <div class="model-desc">Your everyday workhorse</div>
+        <ul class="use-list">
+          <li>Debug & write code projects</li>
+          <li>Research summaries & essays</li>
+          <li>Business plan drafting</li>
+          <li>Marketing copy & strategy</li>
+        </ul>
+      </div>
+      <div class="model-card">
+        <div class="model-name">Opus 4.6</div>
+        <span class="model-tag tag-purple">Deepest · Most Powerful</span>
+        <div class="model-desc">Complex, high-stakes tasks</div>
+        <ul class="use-list">
+          <li>Thesis-level deep research</li>
+          <li>Complex algorithm design</li>
+          <li>Full business strategy docs</li>
+          <li>Multi-step reasoning tasks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Effort levels — when to use each</div>
+    <div class="effort-grid">
+      <div class="effort-card">
+        <div class="effort-level">Low effort</div>
+        <span class="effort-pill pill-gray">Quick · Casual</span>
+        <div class="effort-desc">Rapid Q&A, simple code snippets, one-line explanations, word definitions, syntax help.</div>
+      </div>
+      <div class="effort-card">
+        <div class="effort-level">Standard effort</div>
+        <span class="effort-pill pill-teal">Daily default ✦</span>
+        <div class="effort-desc">Most of your work: coding assignments, research summaries, marketing drafts, learning new topics.</div>
+      </div>
+      <div class="effort-card">
+        <div class="effort-level">High effort</div>
+        <span class="effort-pill pill-purple">Important tasks</span>
+        <div class="effort-desc">Debugging complex bugs, writing a business plan section, researching a major topic for an assignment.</div>
+      </div>
+      <div class="effort-card">
+        <div class="effort-level">Max effort</div>
+        <span class="effort-pill pill-amber">Reserve for critical</span>
+        <div class="effort-desc">Capstone projects, end-to-end startup planning, full research papers, architecture of big codebases.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Personalized workflow table</div>
+    <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden;">
+      <table class="task-table">
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Best model</th>
+            <th>Effort</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Quick code syntax fix</td>
+            <td><span class="chip chip-haiku">Haiku</span></td>
+            <td><span class="chip chip-low">Low</span></td>
+            <td style="color: var(--color-text-secondary);">Simple, pattern-based, no deep thinking needed</td>
+          </tr>
+          <tr>
+            <td>Write & debug code assignment</td>
+            <td><span class="chip chip-sonnet">Sonnet</span></td>
+            <td><span class="chip chip-std">Standard</span></td>
+            <td style="color: var(--color-text-secondary);">Needs reasoning + code generation balance</td>
+          </tr>
+          <tr>
+            <td>Complex algorithm / architecture</td>
+            <td><span class="chip chip-opus">Opus</span></td>
+            <td><span class="chip chip-high">High</span></td>
+            <td style="color: var(--color-text-secondary);">Requires deep multi-step reasoning</td>
+          </tr>
+          <tr>
+            <td>Understand a new concept</td>
+            <td><span class="chip chip-sonnet">Sonnet</span></td>
+            <td><span class="chip chip-std">Standard</span></td>
+            <td style="color: var(--color-text-secondary);">Good at teaching with examples and analogies</td>
+          </tr>
+          <tr>
+            <td>Research summary for assignment</td>
+            <td><span class="chip chip-sonnet">Sonnet</span></td>
+            <td><span class="chip chip-std">Standard</span></td>
+            <td style="color: var(--color-text-secondary);">Balanced depth + speed for student research</td>
+          </tr>
+          <tr>
+            <td>Thesis-level deep research</td>
+            <td><span class="chip chip-opus">Opus</span></td>
+            <td><span class="chip chip-max">Max</span></td>
+            <td style="color: var(--color-text-secondary);">Requires nuanced, comprehensive analysis</td>
+          </tr>
+          <tr>
+            <td>Marketing copy / social posts</td>
+            <td><span class="chip chip-sonnet">Sonnet</span></td>
+            <td><span class="chip chip-std">Standard</span></td>
+            <td style="color: var(--color-text-secondary);">Creative + structured; Sonnet excels here</td>
+          </tr>
+          <tr>
+            <td>Business plan drafting</td>
+            <td><span class="chip chip-sonnet">Sonnet</span></td>
+            <td><span class="chip chip-high">High</span></td>
+            <td style="color: var(--color-text-secondary);">Needs structure, strategy, and detail</td>
+          </tr>
+          <tr>
+            <td>Full startup / venture strategy</td>
+            <td><span class="chip chip-opus">Opus</span></td>
+            <td><span class="chip chip-max">Max</span></td>
+            <td style="color: var(--color-text-secondary);">High-stakes, complex, multi-domain thinking</td>
+          </tr>
+          <tr>
+            <td>Quick idea brainstorm</td>
+            <td><span class="chip chip-haiku">Haiku</span></td>
+            <td><span class="chip chip-low">Low</span></td>
+            <td style="color: var(--color-text-secondary);">Fast divergent thinking, no depth needed</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Biggest mistakes to avoid</div>
+    <ul class="mistake-list">
+      <li>
+        <div class="mistake-icon"><i class="ti ti-x" style="font-size:12px; color:#993C1D;" aria-hidden="true"></i></div>
+        <div><strong style="font-weight:500;">Using Opus for everything</strong> — it's slower and unnecessary for simple tasks. Save it for your hardest problems.</div>
+      </li>
+      <li>
+        <div class="mistake-icon"><i class="ti ti-x" style="font-size:12px; color:#993C1D;" aria-hidden="true"></i></div>
+        <div><strong style="font-weight:500;">Vague prompts = vague answers</strong> — always share context: your course, goal, constraints, or existing code.</div>
+      </li>
+      <li>
+        <div class="mistake-icon"><i class="ti ti-x" style="font-size:12px; color:#993C1D;" aria-hidden="true"></i></div>
+        <div><strong style="font-weight:500;">Treating Claude as a copy-paste machine</strong> — use it to understand, not just to get answers. Ask "why" to build real knowledge.</div>
+      </li>
+      <li>
+        <div class="mistake-icon"><i class="ti ti-x" style="font-size:12px; color:#993C1D;" aria-hidden="true"></i></div>
+        <div><strong style="font-weight:500;">Never using Max effort for high-stakes work</strong> — your thesis or capstone deserves Max effort + Opus. Don't under-invest.</div>
+      </li>
+      <li>
+        <div class="mistake-icon"><i class="ti ti-x" style="font-size:12px; color:#993C1D;" aria-hidden="true"></i></div>
+        <div><strong style="font-weight:500;">Starting a new chat for every message</strong> — keep context in one conversation for coding or research sessions so Claude remembers earlier decisions.</div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="final-box">
+    <div class="final-title">If you could use only ONE model + ONE effort level →</div>
+    <div class="final-rec">
+      <strong style="font-weight:500;">Claude Sonnet 4.6 · Standard effort</strong><br><br>
+      As an occasional student user juggling coding, research, and business tasks, Sonnet at Standard effort gives you the best return on every prompt. It's smart enough to explain hard CS concepts, write clean code, draft a solid business plan, and produce thorough research summaries — all without the slowness of Opus or the shallowness of Haiku. It's your 80/20 tool: covers 80% of your needs with 20% of the friction. Upgrade to Opus + High/Max only when the stakes are high.
+    </div>
+  </div>
+
+</div>
